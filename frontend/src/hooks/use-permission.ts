@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { getUserScreens, setUserPermissions } from '@/domains/auth/slice';
+import { getUserRole, getUserScreens, setUserPermissions } from '@/domains/auth/slice';
 import { getErrorMsg } from '@/utils/helpers/get-error-message';
 import { useGetMyPermissionsQuery } from '@/domains/role-and-permission/api';
 
 export const usePermission = () => {
   const dispatch = useDispatch();
   const routes = useSelector(getUserScreens);
+  const role = useSelector(getUserRole);
   const { data, isLoading, isError, error } = useGetMyPermissionsQuery();
 
   React.useEffect(() => {
@@ -25,9 +26,12 @@ export const usePermission = () => {
 
   const doesRouteExist = React.useCallback(
     (route: string) => {
+      if (route === 'certificates') {
+        return role?.toLowerCase() === 'admin';
+      }
       return routes?.some((r) => r.path === route);
     },
-    [routes]
+    [role, routes]
   );
 
   const permissionState = React.useMemo(() => {

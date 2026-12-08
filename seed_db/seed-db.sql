@@ -81,6 +81,7 @@ VALUES
 ('Get student detail', '/api/v1/students/:id', NULL, 'students_parent', NULL, 'api', 'GET'),
 ('Handle student status', '/api/v1/students/:id/status', NULL, 'students_parent', NULL, 'api', 'POST'),
 ('Update student detail', '/api/v1/students/:id', NULL, 'students_parent', NULL, 'api', 'PUT'),
+('Upload certificate metadata', '/api/v1/ipfs/upload', NULL, 'students_parent', NULL, 'api', 'POST'),
 -- end student
 
 -- start communication
